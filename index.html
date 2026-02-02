@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Social proof section</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---configuracion general css--- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'League Spartan', sans-serif;
+      font-size: 15px;
+      background-color: white; /* Color de fondo */
+      color: hsl(0, 0%, 0%); /* Color de texto */
+      background-image: url('./images/bg-pattern-top-desktop.svg'), url('./images/bg-pattern-bottom-desktop.svg');
+      background-repeat: no-repeat, no-repeat;
+      background-position: top left, bottom right;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* --- CONTENEDOR PRINCIPAL --- */
+    main {
+      max-width: 1110px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+    }
+
+    /* --- 1ro  contenedor (arriba) --- */
+    .top-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .intro-text {
+      width: 45%;
+    }
+
+    h1 {
+      color: hsl(121, 47%, 34%); /* Color Magenta Oscuro */
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .intro-text p {
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    /* --- RATINGS (Las barras de estrellas) --- */
+    .ratings-container {
+      width: 45%;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .rating-box {
+      background-color: hsl(300, 24%, 96%); /* Fondo gris muy claro */
+      border-radius: 8px;
+      padding: 1rem 2rem;
+      width: 80%; /* No ocupan todo el ancho */
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-weight: 700;
+      color: hsl(0, 35%, 45%);
+    }
+
+    /* Truco para el efecto escalera  */
+    .rating-box:nth-child(1) { align-self: flex-start; }
+    .rating-box:nth-child(2) { align-self: center; }
+    .rating-box:nth-child(3) { align-self: flex-end; }
+
+    /* --- TESTIMONIOS (Tarjetas moradas) --- */
+    .testimonials-container {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start; /* Importante para el efecto escalera vertical */
+    }
+
+    .card {
+      background-color: hsl(121, 47%, 34%); /* Fondo morado oscuro */
+      border-radius: 8px;
+      padding: 2.5rem;
+      color: white;
+      flex: 1; /* Las 3 ocupan el mismo ancho */
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card-header img {
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+    }
+
+    .user-info h2 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .user-info span {
+      color: hsl(0, 13%, 92%); /* Color "Verified Buyer" */
+      font-size: 0.9rem;
+    }
+
+    .card p {
+      line-height: 1.5;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    /* Truco para el efecto escalera vertical de los cuardros morados */
+    .card:nth-child(1) { margin-top: 0; }
+    .card:nth-child(2) { margin-top: 1rem; }
+    .card:nth-child(3) { margin-top: 2rem; }
+
+    /* modificación para la visual de movil */
+    @media (max-width: 800px) {
+      .top-section, .testimonials-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .intro-text, .ratings-container, .rating-box {
+        width: 100%;
+      }
+
+      .ratings-container {
+        align-items: center;
+        margin-top: 2rem;
+      }
+
+      .rating-box {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.5rem;
+        align-self: center !important; /* Quita el efecto escalera en móvil */
+      }
+
+      .card {
+        margin-top: 0 !important; /* Quita el efecto escalera en móvil */
+      }
+    }
+
+    /* letras pequeñas */
+    .attribution { font-size: 11px; text-align: center; margin-top: 2rem; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="top-section">
+      <div class="intro-text">
+        <h1>10,000+ of our users love our products.</h1>
+        <p>We only provide great products combined with excellent customer service.
+        See what our satisfied customers are saying about our services.</p>
+      </div>
+
+      <div class="ratings-container">
+        <div class="rating-box">
+          <div class="stars">
+            <img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt="">
+          </div>
+          <p>Rated 5 Stars in Reviews</p>
+        </div>
+        <div class="rating-box">
+          <div class="stars">
+             <img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt="">
+          </div>
+          <p>Rated 5 Stars in Report Guru</p>
+        </div>
+        <div class="rating-box">
+          <div class="stars">
+             <img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt=""><img src="images/icon-star.svg" alt="">
+          </div>
+          <p>Rated 5 Stars in BestTech</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials-container">
+      
+      <article class="card">
+        <div class="card-header">
+          <img src="images/image-colton.jpg" alt="Colton">
+          <div class="user-info">
+            <h2>Colton Smith</h2>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+        <p>"We needed the same printed design as the one we had ordered a week prior.
+        Not only did they find the original order, but we also received it in time.
+        Excellent!"</p>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <img src="images/image-irene.jpg" alt="Irene">
+          <div class="user-info">
+            <h2>Irene Roberts</h2>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+        <p>"Customer service is always excellent and very quick turn around. Completely
+        delighted with the simplicity of the purchase and the speed of delivery."</p>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <img src="images/image-anne.jpg" alt="Anne">
+          <div class="user-info">
+            <h2>Anne Wallace</h2>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+        <p>"Put an order with this company and can only praise them for the very high
+        standard. Will definitely use them again and recommend them to everyone!"</p>
+      </article>
+
+    </section>
+  </main>
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">frontend mentor</a>. 
+    coded by <a href="#">"Isa_c M."</a>.
+  </div>
+
+</body>
+</html>
